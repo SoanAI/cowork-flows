@@ -25,8 +25,8 @@ export default function HomePage() {
         <input
           autoFocus
          placeholder="Search Cowork workflows… receipts, files, research"
-
-          value={query}
+         
+           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="
             w-full
@@ -46,69 +46,35 @@ export default function HomePage() {
       {/* Featured */}
       <section className="space-y-3">
         <div className="text-xs uppercase tracking-wide text-zinc-500">
-          Featured workflows
+         <h2 className="text-sm font-semibold text-zinc-400 uppercase tracking-wide">
+           Popular Cowork workflows
+        </h2>
+
         </div>
 
-        <div className="grid gap-3">
-          {featured.map((w) => (
-            <Link
-              key={w.id}
-              href={`/workflows/${w.id}`}
-              className="
-                block
-                rounded-md
-                border border-zinc-800
-                bg-[#151517]
-                px-4 py-3
-                hover:bg-[#1a1a1d]
-                transition
-              "
-            >
-              <div className="text-sm font-medium text-zinc-100">
-                {w.title}
-              </div>
-              <div className="text-sm text-zinc-400">
-                {w.description}
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <div className="grid gap-3">
+      {filtered.map((w) => (
+    <div
+    key={w.id}
+    className="py-4 border-b border-zinc-800"
+    >
+    <Link
+      href={`/workflows/${w.id}`}
+      className="block text-lg font-medium text-zinc-100 hover:underline"
+    >
+      {w.title}
+    </Link>
 
-      {/* All workflows */}
-      <section className="space-y-3">
-        <div className="text-xs uppercase tracking-wide text-zinc-500">
-          All workflows
-        </div>
+    <p className="mt-1 text-sm text-zinc-400">
+      {w.description}
+    </p>
 
-        <div className="grid gap-3">
-          {filtered.map((w) => (
-            <Link
-              key={w.id}
-              href={`/workflows/${w.id}`}
-              className="
-                block
-                rounded-md
-                border border-zinc-800
-                bg-[#151517]
-                px-4 py-3
-                hover:bg-[#1a1a1d]
-                transition
-              "
-            >
-              <div className="text-sm font-medium text-zinc-100">
-                {w.title}
-              </div>
+    <p className="mt-1 text-xs text-zinc-500">
+      {w.tags.join(" · ")} · {w.difficulty}
+    </p>
+  </div>
+  ))}
 
-              <div className="text-sm text-zinc-400">
-                {w.description}
-              </div>
-
-              <div className="mt-1 text-xs text-zinc-500">
-                {w.tags.join(" · ")} · {w.difficulty}
-              </div>
-            </Link>
-          ))}
         </div>
 
         {filtered.length === 0 && (
